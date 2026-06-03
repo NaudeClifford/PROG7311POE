@@ -1,0 +1,81 @@
+﻿@model GLMS.MVC.ViewModels.ServiceRequestViewModel
+
+@{
+    ViewData["Title"] = "Add Service Request";
+}
+
+<h2>Add Service Request</h2>
+
+<form asp-action="AddServiceRequest" method="post" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="ContractId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <textarea asp-for="Name" class="form-control" required></textarea>
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control" required></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="UsdAmount">USD Amount ($)</label>
+        <input asp-for="UsdAmount" type="number" step="0.01" class="form-control" id="usdAmount" />
+        <span asp-validation-for="UsdAmount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>ZAR Amount (Live)</label>
+        <input id="zarAmount" class="form-control" readonly />
+        <small class="text-muted">
+            Converted using live exchange rate
+        </small>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="DeliveryDays"></label>
+        <input asp-for="DeliveryDays" type="number" class="form-control" />
+        <span asp-validation-for="DeliveryDays" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="File">Upload File (Signed Agreement / Supporting Document)</label>
+        <input asp-for="File" type="file" class="form-control" />
+        <span asp-validation-for="File" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">
+        Add Service Request
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        const usd = document.getElementById("usdAmount");
+        const zar = document.getElementById("zarAmount");
+
+        usd.addEventListener("input", async () => {
+            const value = usd.value;
+
+            if (!value) {
+                zar.value = "";
+                return;
+            }
+
+            const res = await fetch(`/api/currency/convert?usd=${value}`);
+            const data = await res.json();
+
+            zar.value = "R " + data.zarAmount.toFixed(2);
+        });
+    </script>
+}

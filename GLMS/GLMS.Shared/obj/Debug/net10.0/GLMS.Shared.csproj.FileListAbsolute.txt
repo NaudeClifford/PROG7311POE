@@ -1,0 +1,13 @@
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\bin\Debug\net10.0\GLMS.Shared.deps.json
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\bin\Debug\net10.0\GLMS.Shared.dll
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\bin\Debug\net10.0\GLMS.Shared.pdb
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.csproj.AssemblyReference.cache
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.AssemblyInfoInputs.cache
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.AssemblyInfo.cs
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.csproj.CoreCompileInputs.cache
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.sourcelink.json
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.dll
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\refint\GLMS.Shared.dll
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\GLMS.Shared.pdb
+C:\Users\lab_services_student\Documents\GitHub\gr1-poe-submission-NaudeClifford\GLMS\GLMS.Shared\obj\Debug\net10.0\ref\GLMS.Shared.dll

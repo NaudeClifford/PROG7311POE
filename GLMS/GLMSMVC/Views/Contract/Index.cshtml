@@ -1,0 +1,104 @@
+﻿@using GLMS.Shared.Enums
+@model List<GLMS.MVC.ViewModels.ContractViewModel>
+
+@{
+    ViewData["Title"] = "My Contracts";
+}
+
+<h1>Your Contracts</h1>
+
+<table class="table table-bordered mb-4">
+    <thead>
+        <tr>
+            <th>Contract ID</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Agreement</th>
+            <th>Service Requests</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var contract in Model)
+        {
+            var canCreateServiceRequest =
+                contract.Status != ContractStatus.Expired &&
+                contract.Status != ContractStatus.OnHold &&
+                contract.EndDate >= DateTime.UtcNow;
+
+            <tr>
+                <td>@contract.Id</td>
+
+                <td>@contract.StartDate.ToShortDateString()</td>
+
+                <td>@contract.EndDate.ToShortDateString()</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(contract.AgreementFilePath))
+                    {
+                        <a asp-controller="Files"
+                           asp-action="ViewFile"
+                           asp-route-fileName="@contract.AgreementFilePath"
+                           target="_blank">
+                            View File
+                        </a>
+
+                        <br />
+
+                        <a asp-controller="Files"
+                           asp-action="DownloadFile"
+                           asp-route-fileName="@contract.AgreementFilePath"
+                           class="btn btn-sm btn-primary mt-1">
+                            Download
+                        </a>
+                    }
+                    else
+                    {
+                        <span>Not uploaded</span>
+                    }
+                </td>
+
+                <td>
+                    @if (contract.ServiceRequests != null && contract.ServiceRequests.Any())
+                    {
+                        foreach (var sr in contract.ServiceRequests)
+                        {
+                            <div class="mb-2 border-bottom pb-2">
+                                <strong>@sr.Description</strong><br />
+                                USD: @sr.UsdAmount |
+                                ZAR: @sr.ZarAmount |
+                                Days: @sr.DeliveryDays
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span>No service requests</span>
+                    }
+                </td>
+
+                <td>
+                    @if (canCreateServiceRequest)
+                    {
+                        <a asp-action="Details"
+                           asp-route-id="@contract.Id"
+                           class="btn btn-sm btn-secondary">
+                            Manage
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-danger">
+                            Locked (@contract.Status)
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="CreateContract" class="btn btn-success mt-3">
+    Create New Contract
+</a>

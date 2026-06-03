@@ -1,0 +1,53 @@
+﻿@model IEnumerable<GLMS.MVC.ViewModels.ClientViewModel>
+
+@{
+    ViewData["Title"] = "All Clients";
+}
+
+<h2>All Clients</h2>
+
+<form method="get" asp-action="Clients">
+    <input type="text" name="search" placeholder="Search clients..." />
+
+    <button type="submit">Search</button>
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Client ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Region</th>
+            <th>Contracts</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td>@client.Id</td>
+                <td>@client.Name</td>
+                <td>@client.Email</td>
+                <td>@client.PhoneNumber</td>
+                <td>@client.Region</td>
+                <td>@client.ContractsCount</td>
+                <td>
+                    <!-- View Contracts -->
+                    <a asp-action="ClientContracts" asp-route-clientId="@client.Id" class="btn btn-sm btn-primary">
+                        View Contracts
+                    </a>
+
+                    <!-- Delete Client -->
+                    <a asp-action="DeleteClient"
+                           asp-route-id="@client.Id"
+                           class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

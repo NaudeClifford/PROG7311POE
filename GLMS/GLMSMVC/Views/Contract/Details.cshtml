@@ -1,0 +1,171 @@
+﻿@using GLMS.Shared.Enums
+@model GLMS.MVC.ViewModels.ContractViewModel
+
+@{
+    ViewData["Title"] = "Contract Details";
+
+    var hasServiceRequests =
+        Model.ServiceRequests != null && Model.ServiceRequests.Any();
+
+    var isExpired =
+        Model.Status == ContractStatus.Expired ||
+        Model.Status == ContractStatus.OnHold ||
+        Model.EndDate < DateTime.UtcNow;
+
+    var canModify = !isExpired;
+}
+
+@if (isExpired)
+{
+    <div class="alert alert-danger">
+        This contract is @Model.Status or expired and is read-only.
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+<h2>Contract #@Model.Id Details</h2>
+
+<a asp-action="Index" class="btn btn-secondary mb-2">Back to List</a>
+
+@if (canModify)
+{
+    <a asp-action="Edit"
+       asp-route-id="@Model.Id"
+       class="btn btn-primary mb-2">
+        Edit Contract
+    </a>
+}
+
+<hr />
+
+<p><strong>Client:</strong> @Model.ClientName</p>
+<p><strong>Start Date:</strong> @Model.StartDate.ToShortDateString()</p>
+<p><strong>End Date:</strong> @Model.EndDate.ToShortDateString()</p>
+<p><strong>Status:</strong> @Model.Status</p>
+
+<hr />
+
+<h3>Service Requests</h3>
+
+@if (canModify)
+{
+    <a asp-action="AddServiceRequest"
+       asp-route-contractId="@Model.Id"
+       class="btn btn-success mb-3">
+        + Add Service Request
+    </a>
+
+    @if (hasServiceRequests)
+    {
+        <form asp-action="DeleteAllServiceRequests"
+              asp-route-contractId="@Model.Id"
+              method="post"
+              class="mb-3">
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="btn btn-warning"
+                    onclick="return confirm('Delete ALL service requests?');">
+                Delete All Service Requests
+            </button>
+        </form>
+    }
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Description</th>
+            <th>Cost</th>
+            <th>Delivery Days</th>
+            <th>Status</th>
+            <th>File</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (hasServiceRequests)
+        {
+            foreach (var request in Model.ServiceRequests)
+            {
+                <tr>
+                    <td>@request.Id</td>
+
+                    <td>@request.Description</td>
+
+                    <td>
+                        @request.UsdAmount.ToString("C") /
+                        @request.ZarAmount.ToString("C") ZAR
+                    </td>
+
+                    <td>@request.DeliveryDays</td>
+                    <td>@request.Status</td>
+
+                    <td>
+                        @if (!string.IsNullOrEmpty(request.FilePath))
+                        {
+                            <a asp-controller="Files"
+                               asp-action="ViewFile"
+                               asp-route-fileName="@request.FilePath"
+                               target="_blank">
+                                View
+                            </a>
+                        }
+                        else
+                        {
+                            <span>None</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (canModify)
+                        {
+                            <a asp-action="EditServiceRequest"
+                               asp-route-id="@request.Id"
+                               asp-route-contractId="@Model.Id"
+                               class="btn btn-sm btn-primary">
+                                Edit
+                            </a>
+
+                            <form asp-action="DeleteServiceRequest"
+                                  method="post"
+                                  asp-route-requestId="@request.Id"
+                                  asp-route-contractId="@Model.Id"
+                                  onsubmit="return confirm('Delete this service request?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Locked</span>
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7" class="text-center">
+                    No service requests found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

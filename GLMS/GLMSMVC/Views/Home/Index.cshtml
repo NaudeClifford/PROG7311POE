@@ -1,0 +1,108 @@
+﻿@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Welcome";
+
+    var fullName = User.FindFirst("FullName")?.Value
+        ?? User.FindFirst(ClaimTypes.Name)?.Value
+        ?? "User";
+}
+
+<style>
+    .hero {
+        background: linear-gradient(135deg, #4e73df, #1cc88a);
+        color: white;
+        border-radius: 20px;
+    }
+
+    .feature-icon {
+        font-size: 2rem;
+        color: #4e73df;
+    }
+
+    .card-hover:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+</style>
+
+<div class="container mt-5">
+
+    <!-- HERO SECTION -->
+    <div class="hero p-5 text-center shadow-lg mb-5">
+        <h1 class="fw-bold display-5">Welcome to Global Logistic Management System</h1>
+        <p class="lead mt-3">
+            Manage your services, requests, and workflows effortlessly.
+        </p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <h5 class="mt-4">Hello, @fullName</h5>
+
+            <div class="mt-4">
+
+                <form method="post"
+                      asp-controller="ClientAccount"
+                      asp-action="Logout"
+                      class="d-inline">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="btn btn-outline-light px-4 py-2 rounded-pill">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        }
+        else
+        {
+            <div class="mt-4 d-flex justify-content-center gap-3 flex-wrap">
+
+                <a class="btn btn-dark btn-lg px-5 py-3 rounded-pill shadow"
+                       asp-controller="ClientAccount"
+                       asp-action="Login">
+                     Login
+                </a>
+
+                <a class="btn btn-warning btn-lg px-5 py-3 rounded-pill shadow"
+                       asp-controller="ClientAccount"
+                       asp-action="Register">
+                     Register
+                </a>
+
+            </div>
+        }
+    </div>
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 p-4 card-hover">
+                <h5 class="fw-bold">Manage Requests</h5>
+                <p class="text-muted">
+                    Easily create, track, and manage service requests.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 p-4 card-hover">
+                <h5 class="fw-bold">Fast Workflow</h5>
+                <p class="text-muted">
+                    Streamline processes with an efficient workflow system.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 p-4 card-hover">
+                <h5 class="fw-bold">Secure Access</h5>
+                <p class="text-muted">
+                    Your data is protected with secure authentication.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>

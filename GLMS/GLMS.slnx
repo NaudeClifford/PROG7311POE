@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="docker-compose.yml" />
+  </Folder>
+  <Project Path="GLMS.Shared/GLMS.Shared.csproj" Id="4a05666d-421a-4be3-9d39-af050327d868" />
+  <Project Path="GLMSAPI/GLMS.API.csproj" />
+  <Project Path="GLMSMVC/GLMS.MVC.csproj" />
+  <Project Path="TestProject/GLMS.Tests.csproj" Id="b9366eee-07ca-46d1-8b2e-b864007409f3" />
+</Solution>

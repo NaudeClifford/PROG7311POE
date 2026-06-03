@@ -1,0 +1,20 @@
+﻿@model GLMS.MVC.ViewModels.ClientViewModel
+
+<h2>Delete Account</h2>
+
+<div class="alert alert-danger">
+    <h4>Are you sure you want to delete your account?</h4>
+    <p>This action cannot be undone.</p>
+</div>
+
+<div>
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

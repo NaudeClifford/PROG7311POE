@@ -1,0 +1,172 @@
+﻿@model IEnumerable<GLMS.MVC.ViewModels.ContractViewModel>
+
+@{
+    ViewData["Title"] = "All Contracts";
+}
+
+<h2>All Contracts</h2>
+
+<form method="get" asp-action="Contracts" class="mb-3">
+
+    <input type="date"
+           name="fromDate"
+           class="form-control d-inline w-auto"
+           placeholder="From Date" />
+
+    <input type="date"
+           name="toDate"
+           class="form-control d-inline w-auto"
+           placeholder="To Date" />
+
+    <select name="status" class="form-control d-inline w-auto">
+        <option value="">All Status</option>
+        <option value="Draft">Draft</option>
+        <option value="Active">Active</option>
+        <option value="OnHold">On Hold</option>
+        <option value="Expired">Expired</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary">
+        Filter
+    </button>
+
+    <a asp-action="Contracts" class="btn btn-secondary">
+        Reset
+    </a>
+
+</form>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Contract ID</th>
+            <th>Client</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Signed Agreement</th>
+            <th>Service Level</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contract in Model)
+        {
+            <tr>
+                <td>@contract.Id</td>
+                <td>@contract.ClientName</td>
+                <td>@contract.StartDate.ToShortDateString()</td>
+                <td>@contract.EndDate.ToShortDateString()</td>
+                <td>@contract.Status</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(contract.AgreementFilePath))
+                    {
+                        <a class="btn btn-sm btn-primary"
+                               asp-controller="Files"
+                               asp-action="ViewFile"
+                               asp-route-fileName="@contract.AgreementFilePath">
+                            View
+                        </a>
+
+                        <a class="btn btn-sm btn-secondary"
+                               asp-controller="Files"
+                               asp-action="DownloadFile"
+                               asp-route-fileName="@contract.AgreementFilePath">
+                            Download
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No file</span>
+                    }
+                </td>
+                <td>
+                    @if (contract.ServiceRequests != null && contract.ServiceRequests.Any())
+                    {
+                        @foreach (var sr in contract.ServiceRequests)
+                        {
+                            <div class="border p-2 mb-2 rounded">
+
+                                <div>
+                                    <strong>@sr.Description</strong>
+                                </div>
+
+                                <div>
+                                    USD: @sr.UsdAmount | ZAR: @sr.ZarAmount
+                                </div>
+
+                                <div>
+                                    Delivery: @sr.DeliveryDays days
+                                </div>
+
+                                <div>
+                                    <span class="badge bg-secondary">
+                                        @sr.Status
+                                    </span>
+                                </div>
+
+                                <div class="mt-2">
+
+                                    <form asp-area="Admin"
+                                          asp-action="ActiveServiceRequest"
+                                          asp-controller="Admin"
+                                          asp-route-id="@sr.Id"
+                                          method="post"
+                                          style="display:inline;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button class="btn btn-sm btn-success">
+                                            Active
+                                        </button>
+                                    </form>        
+
+                                    <form asp-area="Admin"
+                                        asp-action="CompletedServiceRequest"
+                                          asp-controller="Admin"
+                                          asp-route-id="@sr.Id"
+                                          method="post"
+                                          style="display:inline;">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button class="btn btn-sm btn-danger">
+                                            Complete
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">No service requests</span>
+                    }
+                </td>
+                <td>
+                    <form asp-action="ApproveContract" asp-route-id="@contract.Id" 
+                    method="post" style="display:inline;">
+
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-sm btn-success">Approve</button>
+                    </form>
+
+                    <form asp-action="OnHoldContract" asp-route-id="@contract.Id" 
+                    method="post" style="display:inline;">
+
+                        @Html.AntiForgeryToken()
+                        <button class="btn btn-sm btn-danger">On Hold</button>
+                    </form>
+
+                    <form asp-action="RejectContract" asp-route-id="@contract.Id" 
+                    method="post" style="display:inline;">
+                        
+                    @Html.AntiForgeryToken()
+                        <button class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

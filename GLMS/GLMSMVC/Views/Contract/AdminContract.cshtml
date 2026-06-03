@@ -1,0 +1,75 @@
+﻿@model IEnumerable<GLMS.MVC.ViewModels.ContractViewModel>
+
+@{
+    ViewData["Title"] = "All Contracts";
+}
+
+<h2>All Contracts</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Contract ID</th>
+            <th>Client</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Status</th>
+            <th>Agreement</th>
+            <th>Service Level</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var contract in Model)
+        {
+            <tr>
+                <td>@contract.Id</td>
+
+                <td>@contract.ClientName</td>
+
+                <td>@contract.StartDate.ToShortDateString()</td>
+
+                <td>@contract.EndDate.ToShortDateString()</td>
+
+                <td>@contract.Status</td>
+
+                <td>
+                    @if (!string.IsNullOrEmpty(contract.AgreementFilePath))
+                    {
+                        <a class="btn btn-sm btn-primary"
+                               href="@Url.Content("~/Uploads/" + contract.AgreementFilePath)"
+                               target="_blank">
+                            View
+                        </a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No file</span>
+                    }
+                </td>
+
+                <td>
+                    @contract.ServiceLevel
+                </td>
+
+                <td>
+                    @if (contract.Status != GLMS.Shared.Enums.ContractStatus.Active)
+                    {
+                        <form asp-action="ApproveContract"
+                              asp-route-id="@contract.Id"
+                              method="post"
+                              style="display:inline;">
+
+                            @Html.AntiForgeryToken()
+
+                            <button class="btn btn-sm btn-success">
+                                Approve
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

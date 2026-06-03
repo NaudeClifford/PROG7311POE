@@ -1,0 +1,32 @@
+﻿@model GLMS.MVC.ViewModels.ClientViewModel
+
+<h2>Delete Client</h2>
+
+@if (Model.Id <= 0)
+{
+    <div class="alert alert-danger">
+        Invalid client. Cannot delete.
+    </div>
+}
+else
+{
+    <p>
+        Are you sure you want to delete client
+        <strong>@Model.Name</strong>
+        and all their contracts?
+    </p>
+
+    <form asp-action="DeleteClientConfirmed" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <button type="submit" class="btn btn-danger">
+            Yes, Delete
+        </button>
+
+        <a asp-action="Clients" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+}

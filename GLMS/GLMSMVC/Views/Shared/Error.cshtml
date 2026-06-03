@@ -1,0 +1,37 @@
+﻿@model ErrorViewModel
+
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body text-center p-5">
+
+            <h1 class="text-danger fw-bold mb-3">
+                Something went wrong
+            </h1>
+
+            <p class="lead text-muted">
+                An unexpected error occurred while processing your request.
+            </p>
+
+            @if (Model.ShowRequestId)
+            {
+                <div class="alert alert-light border mt-4">
+                    <strong>Request ID:</strong>
+                    <code>@Model.RequestId</code>
+                </div>
+            }
+
+            <div class="mt-4">
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-primary px-4">
+                    Return Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
